@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
-import { Download, Printer, BarChart3, TrendingUp } from 'lucide-react';
+import { Download, Printer } from 'lucide-react';
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
   BarChart, Bar, PieChart, Pie, Cell, Legend,
 } from 'recharts';
 import { useStore } from '../store/useStore';
-import { Card, Button, Badge } from '../components/ui/Elements';
+import { Card, Button } from '../components/ui/Elements';
 import {
   calcMonthStats, getDailyKm, getMonthlyTrend, filterTripsByMonth,
   formatCurrency, monthLabel,
@@ -197,7 +197,7 @@ export const Reports: React.FC = () => {
               <Pie data={expensePie} cx="50%" cy="50%" innerRadius={55} outerRadius={85} paddingAngle={3} dataKey="value" animationDuration={800}>
                 {expensePie.map((_, i) => <Cell key={i} fill={COLORS[i % COLORS.length]} />)}
               </Pie>
-              <Tooltip formatter={(v: number, n: string) => [formatCurrency(v), n]} />
+              <Tooltip formatter={(value, name) => [formatCurrency(Number(value ?? 0)), String(name)]} />
               <Legend formatter={(value, entry) => {
                 const total = expensePie.reduce((s, d) => s + d.value, 0);
                 const pct = total > 0 ? ((entry.payload as { value: number }).value / total * 100).toFixed(1) : '0';

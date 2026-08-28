@@ -2,7 +2,7 @@ import React from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard, Truck, Users, Route, Receipt,
-  BarChart3, Settings, Building2, ChevronLeft, Menu
+  BarChart3, Settings, Building2, ChevronLeft
 } from 'lucide-react';
 import { useStore } from '../../store/useStore';
 import { clsx } from 'clsx';

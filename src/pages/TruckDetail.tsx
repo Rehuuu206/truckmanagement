@@ -3,12 +3,12 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Truck as TruckIcon, User, Fuel, MapPin, Calendar } from 'lucide-react';
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip,
-  ResponsiveContainer, BarChart, Bar,
+  ResponsiveContainer,
 } from 'recharts';
 import { useStore } from '../store/useStore';
 import { Card, Button, Badge } from '../components/ui/Elements';
 import { StatRow } from '../components/ui/KpiCard';
-import { formatCurrency, filterTripsByMonth, getDailyKm } from '../utils/calc';
+import { formatCurrency, filterTripsByMonth } from '../utils/calc';
 
 export const TruckDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -131,7 +131,7 @@ export const TruckDetail: React.FC = () => {
               <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
               <XAxis dataKey="day" tick={{ fontSize: 10, fill: '#94a3b8' }} />
               <YAxis tick={{ fontSize: 10, fill: '#94a3b8' }} />
-              <Tooltip formatter={(v: number) => [`${v} KM`, 'KM']} />
+              <Tooltip formatter={(value) => [`${Number(value ?? 0)} KM`, 'KM']} />
               <Line type="monotone" dataKey="km" stroke="#3b82f6" strokeWidth={2} dot={false} activeDot={{ r: 4 }} />
             </LineChart>
           </ResponsiveContainer>

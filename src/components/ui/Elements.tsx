@@ -62,8 +62,12 @@ export const Badge: React.FC<BadgeProps> = ({ variant = 'blue', children }) => (
   </span>
 );
 
-export const Card: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className }) => (
-  <div className={clsx('bg-white rounded-xl shadow-sm border border-slate-100', className)}>
+interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
+  children: React.ReactNode;
+}
+
+export const Card: React.FC<CardProps> = ({ children, className, ...props }) => (
+  <div {...props} className={clsx('bg-white rounded-xl shadow-sm border border-slate-100', className)}>
     {children}
   </div>
 );

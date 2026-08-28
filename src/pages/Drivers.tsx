@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
-import { Plus, Search, User, Phone, Truck, MapPin } from 'lucide-react';
+import { Plus, Search, User, Phone, Truck } from 'lucide-react';
 import { useStore } from '../store/useStore';
 import { Button, Badge, Card } from '../components/ui/Elements';
 import { AddDriverModal } from '../components/modals/AddDriverModal';
 import { formatCurrency, filterTripsByMonth } from '../utils/calc';
-import { clsx } from 'clsx';
 
 export const Drivers: React.FC = () => {
   const { drivers, trucks, trips, selectedMonth } = useStore();

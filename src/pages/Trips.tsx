@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { Plus, Search, MapPin, Filter } from 'lucide-react';
+import { Plus, Search, MapPin } from 'lucide-react';
 import { useStore } from '../store/useStore';
-import { Button, Badge, Card } from '../components/ui/Elements';
+import { Button, Card } from '../components/ui/Elements';
 import { AddTripModal } from '../components/modals/AddTripModal';
 import { formatCurrency, filterTripsByMonth } from '../utils/calc';
 import { clsx } from 'clsx';

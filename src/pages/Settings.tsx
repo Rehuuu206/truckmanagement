@@ -60,7 +60,7 @@ export const Settings: React.FC = () => {
 };
 
 export const Company: React.FC = () => {
-  const { trucks, drivers, trips, showToast } = useStore();
+  const { trucks, drivers, trips } = useStore();
   const totalKm = trips.reduce((s, t) => s + t.totalKm, 0);
   const totalExpense = trips.reduce((s, t) => s + t.totalExpense, 0);
 

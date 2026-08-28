@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import {
   Truck, Users, Route, Fuel, IndianRupee,
-  TrendingUp, TrendingDown, AlertTriangle, Plus,
-  MapPin, Calendar, ArrowRight, Lightbulb,
+  TrendingUp, AlertTriangle, Plus,
+  MapPin, ArrowRight, Lightbulb,
 } from 'lucide-react';
 import {
   LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip,
@@ -11,7 +11,6 @@ import {
 import { useStore } from '../store/useStore';
 import { KpiCard } from '../components/ui/KpiCard';
 import { Card } from '../components/ui/Elements';
-import { Badge } from '../components/ui/Elements';
 import { Button } from '../components/ui/Elements';
 import { AddTripModal } from '../components/modals/AddTripModal';
 import { AddTruckModal } from '../components/modals/AddTruckModal';
@@ -19,7 +18,7 @@ import { AddDriverModal } from '../components/modals/AddDriverModal';
 import { AddExpenseModal } from '../components/modals/AddExpenseModal';
 import {
   calcMonthStats, getDailyKm, getMonthlyTrend,
-  formatCurrency, filterTripsByMonth, filterExpensesByMonth,
+  formatCurrency, filterTripsByMonth,
 } from '../utils/calc';
 
 const EXPENSE_COLORS = ['#3b82f6', '#8b5cf6', '#f59e0b', '#10b981', '#f97316', '#ec4899'];
@@ -51,7 +50,6 @@ export const Dashboard: React.FC = () => {
 
   const stats = calcMonthStats(trips, expenses, selectedMonth);
   const mTrips = filterTripsByMonth(trips, selectedMonth);
-  const mExpenses = filterExpensesByMonth(expenses, selectedMonth);
   const dailyKm = getDailyKm(trips, selectedMonth);
   const monthlyTrend = getMonthlyTrend(trips, expenses, selectedMonth);
   const activeTrips = mTrips.length;
@@ -244,7 +242,7 @@ export const Dashboard: React.FC = () => {
                 ))}
               </Pie>
               <Tooltip
-                formatter={(value: number, name: string) => [formatCurrency(value), name]}
+                formatter={(value, name) => [formatCurrency(Number(value ?? 0)), String(name)]}
               />
               <Legend
                 formatter={(value, entry) => {

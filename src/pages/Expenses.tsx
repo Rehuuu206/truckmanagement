@@ -3,7 +3,7 @@ import { Plus, Search, Receipt } from 'lucide-react';
 import { useStore } from '../store/useStore';
 import { Button, Badge, Card } from '../components/ui/Elements';
 import { AddExpenseModal } from '../components/modals/AddExpenseModal';
-import { formatCurrency, filterExpensesByMonth } from '../utils/calc';
+import { formatCurrency } from '../utils/calc';
 import { clsx } from 'clsx';
 
 const categoryColors: Record<string, 'blue' | 'amber' | 'red' | 'green' | 'slate' | 'blue'> = {
@@ -38,6 +38,7 @@ export const Expenses: React.FC = () => {
   }));
 
   const allExpenses = [
+    ...tripExpenses,
     ...expenses.map(e => ({ ...e, source: 'Manual' })),
   ];
 
